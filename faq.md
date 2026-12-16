@@ -42,5 +42,5 @@ The plugins living withing ED can expose interfaces to the outside world. The de
 
 ## What is a plugin and what can I do with it?
 
-A plugin is a class derived from ed::Plugin (https://github.com/tue-robotics/ed/blob/master/include/ed/plugin.h). Plugins are used to add functionality to ED. A plugin contains an update hook that gets a const pointer of the current world state and an update request reference to add requests for updating the database. With use of plugins, people can interact with the world model in order to expose and/or update the information of the database.
+A plugin is a class derived from ed::Plugin (https://github.com/tue-robotics/ed/blob/master/include/ed/plugin.hpp). Plugins are used to add functionality to ED. A plugin contains an update hook that gets a const pointer of the current world state and an update request reference to add requests for updating the database. With use of plugins, people can interact with the world model in order to expose and/or update the information of the database.
 

@@ -1,9 +1,9 @@
-#include "ed/convex_hull_calc.h"
-#include "ed/convex_hull.h"
+#include "ed/convex_hull_calc.hpp"
+#include "ed/convex_hull.hpp"
 
 #include <algorithm>
-#include <geolib/datatypes.h>
-#include <geolib/math_types.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/math_types.hpp>
 #include <opencv2/core/mat.hpp>
 #include <opencv2/core/matx.hpp>
 #include <opencv2/imgproc.hpp>

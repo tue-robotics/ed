@@ -1,10 +1,10 @@
-#include "sync_plugin.h"
+#include "sync_plugin.hpp"
 
-#include "ed/init_data.h"
-#include "ed/plugin.h"
-#include "ed/serialization/serialization.h"
-#include "ed/update_request.h"
-#include <ed/io/json_reader.h>
+#include "ed/init_data.hpp"
+#include "ed/plugin.hpp"
+#include "ed/serialization/serialization.hpp"
+#include "ed/update_request.hpp"
+#include <ed/io/json_reader.hpp>
 #include <ed_interfaces/srv/query.hpp>
 #include <memory>
 #include <rclcpp/callback_group.hpp>

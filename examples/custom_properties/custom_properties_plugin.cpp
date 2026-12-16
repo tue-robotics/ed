@@ -1,18 +1,18 @@
-#include "custom_properties_plugin.h"
+#include "custom_properties_plugin.hpp"
 
-#include <ed/entity.h>
-#include <ed/update_request.h>
-#include <ed/world_model.h>
-#include <geolib/datatypes.h>
+#include <ed/entity.hpp>
+#include <ed/update_request.hpp>
+#include <ed/world_model.hpp>
+#include <geolib/datatypes.hpp>
 #include <iostream>
 #include <ostream>
 
 // Property info
-#include "counter_info.h"
-#include "ed/init_data.h"
-#include "ed/plugin.h"
-#include "ed/types.h"
-#include "pose_info.h"
+#include "counter_info.hpp"
+#include "ed/init_data.hpp"
+#include "ed/plugin.hpp"
+#include "ed/types.hpp"
+#include "pose_info.hpp"
 
 // ----------------------------------------------------------------------------------------------------
 

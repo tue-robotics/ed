@@ -1,30 +1,30 @@
-#include "ed/io/filesystem/read.h"
+#include "ed/io/filesystem/read.hpp"
 
-#include "ed/measurement.h"
-#include "ed/serialization/serialization.h"
+#include "ed/measurement.hpp"
+#include "ed/serialization/serialization.hpp"
 
-#include <geolib/datatypes.h>
-#include <geolib/math_types.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/math_types.hpp>
 #include <iostream>
 #include <ostream>
-#include <rgbd/image.h>
-#include <rgbd/serialization.h>
+#include <rgbd/image.hpp>
+#include <rgbd/serialization.hpp>
 
-#include <rgbd/types.h>
+#include <rgbd/types.hpp>
 #include <sstream>
 #include <string>
-#include <tue/serialization/input_archive.h>
+#include <tue/serialization/input_archive.hpp>
 
 #include <fstream>
 
-#include "ed/io/json_reader.h"
+#include "ed/io/json_reader.hpp"
 
-#include "ed/convex_hull_calc.h"
-#include "ed/entity.h"
-#include "ed/logging.h"
-#include "ed/types.h"
-#include "ed/update_request.h"
-#include "ed/uuid.h"
+#include "ed/convex_hull_calc.hpp"
+#include "ed/entity.hpp"
+#include "ed/logging.hpp"
+#include "ed/types.hpp"
+#include "ed/update_request.hpp"
+#include "ed/uuid.hpp"
 
 #include <filesystem>
 

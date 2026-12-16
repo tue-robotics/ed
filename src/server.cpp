@@ -1,21 +1,21 @@
-#include "ed/server.h"
+#include "ed/server.hpp"
 
-#include "ed/entity.h"
-#include "ed/error_context.h"
-#include "ed/init_data.h"
-#include "ed/plugin_container.h"
-#include "ed/types.h"
-#include "ed/world_model.h"
+#include "ed/entity.hpp"
+#include "ed/error_context.hpp"
+#include "ed/init_data.hpp"
+#include "ed/plugin_container.hpp"
+#include "ed/types.hpp"
+#include "ed/world_model.hpp"
 
 // Storing measurements to disk
-#include "ed/io/filesystem/write.h"
+#include "ed/io/filesystem/write.hpp"
 
-#include "ed/serialization/serialization.h"
+#include "ed/serialization/serialization.hpp"
 
 #include <boost/smart_ptr/make_shared_object.hpp>
 #include <boost/thread/lock_types.hpp>
 #include <boost/thread/pthread/mutex.hpp>
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 #include <ios>
 #include <iostream>
 #include <map>
@@ -23,9 +23,9 @@
 #include <rclcpp/logging.hpp>
 #include <rclcpp/node.hpp>
 #include <sstream>
-#include <tue/config/configuration.h>
-#include <tue/config/loaders/yaml.h>
-#include <tue/config/types.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/loaders/yaml.hpp>
+#include <tue/config/types.hpp>
 
 #include <std_msgs/msg/string.hpp>
 

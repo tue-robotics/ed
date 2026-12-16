@@ -1,12 +1,12 @@
-#include "ed/world_model/transform_crawler.h"
+#include "ed/world_model/transform_crawler.hpp"
 
-#include "ed/entity.h"
-#include "ed/relation.h"
-#include "ed/time.h"
-#include "ed/types.h"
-#include "ed/uuid.h"
-#include "ed/world_model.h"
-#include <geolib/datatypes.h>
+#include "ed/entity.hpp"
+#include "ed/relation.hpp"
+#include "ed/time.hpp"
+#include "ed/types.hpp"
+#include "ed/uuid.hpp"
+#include "ed/world_model.hpp"
+#include <geolib/datatypes.hpp>
 #include <map>
 
 namespace ed::world_model

@@ -1,7 +1,7 @@
-#include "ed/io/json_reader.h"
+#include "ed/io/json_reader.hpp"
 
-#include "ed/io/data.h"
-#include "ed/io/data_writer.h"
+#include "ed/io/data.hpp"
+#include "ed/io/data_writer.hpp"
 #include "rapidjson/rapidjson.h"
 #include "rapidjson/reader.h"
 #include <cstdint>

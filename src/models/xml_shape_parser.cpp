@@ -1,8 +1,8 @@
-#include "xml_shape_parser.h"
+#include "xml_shape_parser.hpp"
 
 #include <cmath>
-#include <geolib/CompositeShape.h>
-#include <geolib/datatypes.h>
+#include <geolib/CompositeShape.hpp>
+#include <geolib/datatypes.hpp>
 
 #include <ostream>
 #include <tinyxml2.h>

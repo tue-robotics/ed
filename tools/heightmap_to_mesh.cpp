@@ -1,9 +1,9 @@
-#include "../src/models/shape_loader_private.h"
+#include "../src/models/shape_loader_private.hpp"
 
 #include <cstdlib>
-#include <geolib/datatypes.h>
-#include <geolib/io/export.h>
-#include <geolib/Shape.h> // IWYU pragma: keep  // complete geo::Shape type needed for dereference below
+#include <geolib/datatypes.hpp>
+#include <geolib/io/export.hpp>
+#include <geolib/Shape.hpp> // IWYU pragma: keep  // complete geo::Shape type needed for dereference below
 #include <iostream>
 #include <ostream>
 #include <sstream>

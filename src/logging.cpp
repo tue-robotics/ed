@@ -1,4 +1,4 @@
-#include "ed/logging.h"
+#include "ed/logging.hpp"
 
 #include <cstddef>
 #include <iostream>

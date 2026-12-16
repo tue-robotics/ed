@@ -1,19 +1,19 @@
-#include "ed/io/filesystem/write.h"
+#include "ed/io/filesystem/write.hpp"
 
-#include "ed/entity.h"
-#include "ed/io/json_writer.h"
-#include "ed/logging.h"
-#include "ed/measurement.h"
-#include "ed/serialization/serialization.h"
-#include "ed/types.h"
+#include "ed/entity.hpp"
+#include "ed/io/json_writer.hpp"
+#include "ed/logging.hpp"
+#include "ed/measurement.hpp"
+#include "ed/serialization/serialization.hpp"
+#include "ed/types.hpp"
 
 #include <filesystem>
 #include <iostream>
 #include <ostream>
 #include <string>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/output_archive.hpp>
 
-#include <rgbd/serialization.h>
+#include <rgbd/serialization.hpp>
 
 #include <fstream>
 

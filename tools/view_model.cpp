@@ -1,15 +1,15 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
-#include <ed/entity.h>
-#include <ed/models/model_loader.h>
-#include <ed/rendering.h>
-#include <ed/update_request.h>
-#include <ed/world_model.h>
+#include <ed/entity.hpp>
+#include <ed/models/model_loader.hpp>
+#include <ed/rendering.hpp>
+#include <ed/update_request.hpp>
+#include <ed/world_model.hpp>
 
-#include <geolib/datatypes.h>
-#include <geolib/sensors/DepthCamera.h>
-#include <geolib/Shape.h> // IWYU pragma: keep -- geo::Shape must be complete for visual()->getMesh()
+#include <geolib/datatypes.hpp>
+#include <geolib/sensors/DepthCamera.hpp>
+#include <geolib/Shape.hpp> // IWYU pragma: keep -- geo::Shape must be complete for visual()->getMesh()
 
 #include <iostream>
 #include <opencv2/core/hal/interface.h>
@@ -17,7 +17,7 @@
 #include <opencv2/highgui.hpp>
 #include <opencv2/highgui/highgui.hpp>
 
-#include "ed/types.h"
+#include "ed/types.hpp"
 #include <ostream>
 #include <sstream>
 #include <string>

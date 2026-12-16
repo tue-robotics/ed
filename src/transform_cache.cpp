@@ -1,9 +1,9 @@
 #include <cmath>
 
-#include "ed/relations/transform_cache.h"
-#include "ed/time.h"
-#include "ed/time_cache.h"
-#include <geolib/datatypes.h>
+#include "ed/relations/transform_cache.hpp"
+#include "ed/time.hpp"
+#include "ed/time_cache.hpp"
+#include <geolib/datatypes.hpp>
 
 namespace ed
 {

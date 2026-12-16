@@ -80,7 +80,7 @@ set_target_properties(polypartition PROPERTIES POSITION_INDEPENDENT_CODE ON)
 # ------------------------------------------------------------------------------------------------
 
 # Get all the headers
-file(GLOB_RECURSE HEADER_FILES include/*.h)
+file(GLOB_RECURSE HEADER_FILES include/*.hpp)
 
 add_library(${PROJECT_NAME}_core SHARED
   ${HEADER_FILES}
@@ -164,7 +164,7 @@ target_link_libraries(${PROJECT_NAME}_io
 )
 
 add_library(${PROJECT_NAME}_server SHARED
-  include/${PROJECT_NAME}/server.h
+  include/${PROJECT_NAME}/server.hpp
   src/server.cpp
 )
 target_link_libraries(${PROJECT_NAME}_server PUBLIC

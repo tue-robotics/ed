@@ -1,4 +1,4 @@
-#include "ed/io/transport/probe_client.h"
+#include "ed/io/transport/probe_client.hpp"
 
 // ROS services
 #include <ed_interfaces/srv/configure.hpp>
@@ -10,13 +10,13 @@
 #include <rclcpp/node.hpp>
 #include <rclcpp/utilities.hpp>
 #include <string>
-#include <tue/config/configuration.h>
-#include <tue/serialization/archive.h>
+#include <tue/config/configuration.hpp>
+#include <tue/serialization/archive.hpp>
 #include <tue_serialization_interfaces/srv/binary_service.hpp>
 #include <utility>
 #include <vector>
 
-#include <tue/serialization/conversions.h>
+#include <tue/serialization/conversions.hpp>
 
 namespace ed
 {
