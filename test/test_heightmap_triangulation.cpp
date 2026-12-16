@@ -1,15 +1,15 @@
 // Shape loader, contains heightmap meshing algorithm
-#include "../src/models/shape_loader_private.h"
+#include "../src/models/shape_loader_private.hpp"
 
 // Visualization
 #include <opencv2/highgui/highgui.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 
 // Shape traversal
-#include <geolib/Shape.h>
+#include <geolib/Shape.hpp>
 
 // Config settings
-#include <tue/config/writer.h>
+#include <tue/config/writer.hpp>
 
 // ----------------------------------------------------------------------------------------------------
 

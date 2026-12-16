@@ -1,6 +1,6 @@
 #include <cmath>
 
-#include "ed/convex_hull_2d.h"
+#include "ed/convex_hull_2d.hpp"
 #include <pcl/impl/point_types.hpp>
 #include <pcl/point_cloud.h>
 

@@ -6,7 +6,7 @@
 #include <ed_interfaces/srv/set_label.hpp>
 #include <ed_interfaces/srv/simple_query.hpp>
 
-#include <tue/profiling/timer.h>
+#include <tue/profiling/timer.hpp>
 
 template <typename SrvT> void timeService(const rclcpp::Node::SharedPtr& node, const std::string& name, int N)
 {

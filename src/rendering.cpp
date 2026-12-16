@@ -1,23 +1,23 @@
 // TU/e Robotics
 #include <cmath>
-#include <geolib/Box.h>
-#include <geolib/datatypes.h>
-#include <geolib/math_types.h>
-#include <geolib/Mesh.h>
-#include <geolib/sensors/DepthCamera.h>
+#include <geolib/Box.hpp>
+#include <geolib/datatypes.hpp>
+#include <geolib/math_types.hpp>
+#include <geolib/Mesh.hpp>
+#include <geolib/sensors/DepthCamera.hpp>
 #include <map>
 #include <opencv2/core/hal/interface.h>
 #include <opencv2/core/matx.hpp>
 #include <stdexcept>
 #include <string>
-#include <tue/config/reader.h>
+#include <tue/config/reader.hpp>
 #include <vector>
 
 // ED
-#include "ed/entity.h"
-#include "ed/rendering.h"
-#include "ed/types.h"
-#include "ed/world_model.h"
+#include "ed/entity.hpp"
+#include "ed/rendering.hpp"
+#include "ed/types.hpp"
+#include "ed/world_model.hpp"
 
 namespace ed
 {

@@ -1,17 +1,17 @@
-#include "ed/plugin_container.h"
+#include "ed/plugin_container.hpp"
 
-#include "ed/init_data.h"
-#include "ed/loop_usage_status.h"
-#include "ed/plugin.h"
-#include "ed/types.h"
-#include "ed/update_request.h"
+#include "ed/init_data.hpp"
+#include "ed/loop_usage_status.hpp"
+#include "ed/plugin.hpp"
+#include "ed/types.hpp"
+#include "ed/update_request.hpp"
 #include <boost/smart_ptr/make_shared_object.hpp>
 #include <boost/smart_ptr/shared_ptr.hpp>
 #include <boost/thread/lock_guard.hpp>
 #include <boost/thread/pthread/mutex.hpp>
 #include <cmath>
 #include <diagnostic_updater/update_functions.hpp>
-#include <ed/error_context.h>
+#include <ed/error_context.hpp>
 
 #include <memory>
 #include <pluginlib/class_loader.hpp>
@@ -20,7 +20,7 @@
 #include <rclcpp/node.hpp>
 #include <rclcpp/rate.hpp>
 #include <string>
-#include <tue/config/types.h>
+#include <tue/config/types.hpp>
 #include <utility>
 #include <vector>
 

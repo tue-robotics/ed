@@ -1,9 +1,9 @@
-#include "hello_world_plugin.h"
-#include "ed/init_data.h"
-#include "ed/plugin.h"
-#include "ed/types.h"
+#include "hello_world_plugin.hpp"
+#include "ed/init_data.hpp"
+#include "ed/plugin.hpp"
+#include "ed/types.hpp"
 
-#include <ed/logging.h>
+#include <ed/logging.hpp>
 
 #include <iostream>
 

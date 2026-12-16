@@ -1,4 +1,4 @@
-#include "ed/error_context.h"
+#include "ed/error_context.hpp"
 
 #include <bits/pthreadtypes.h>
 #include <pthread.h>

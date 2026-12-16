@@ -1,9 +1,9 @@
-#include <ed/relations/transform_cache.h>
-#include <ed/update_request.h>
-#include <ed/world_model.h>
+#include <ed/relations/transform_cache.hpp>
+#include <ed/update_request.hpp>
+#include <ed/world_model.hpp>
 
 // Profiling
-#include <tue/profiling/timer.h>
+#include <tue/profiling/timer.hpp>
 
 // ----------------------------------------------------------------------------------------------------
 

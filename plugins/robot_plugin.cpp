@@ -1,25 +1,25 @@
-#include "robot_plugin.h"
+#include "robot_plugin.hpp"
 
 #include <kdl_parser/kdl_parser.hpp>
 
-#include <ed/entity.h> // IWYU pragma: keep -- ed::Entity must be complete for e->visual()/e->pose()
-#include <ed/models/shape_loader.h>
-#include <ed/plugin.h>
-#include <ed/time.h>
-#include <ed/time_cache.h>
-#include <ed/types.h>
-#include <ed/update_request.h>
-#include <ed/uuid.h>
-#include <ed/world_model.h>
+#include <ed/entity.hpp> // IWYU pragma: keep -- ed::Entity must be complete for e->visual()/e->pose()
+#include <ed/models/shape_loader.hpp>
+#include <ed/plugin.hpp>
+#include <ed/time.hpp>
+#include <ed/time_cache.hpp>
+#include <ed/types.hpp>
+#include <ed/update_request.hpp>
+#include <ed/uuid.hpp>
+#include <ed/world_model.hpp>
 
-#include <geolib/CompositeShape.h>
-#include <geolib/datatypes.h>
-#include <geolib/Shape.h>
+#include <geolib/CompositeShape.hpp>
+#include <geolib/datatypes.hpp>
+#include <geolib/Shape.hpp>
 
 // URDF shape loading
 #include <ament_index_cpp/get_package_share_path.hpp>
-#include <geolib/Box.h>
-#include <geolib/io/import.h>
+#include <geolib/Box.hpp>
+#include <geolib/io/import.hpp>
 #include <memory>
 #include <rclcpp/logger.hpp>
 #include <urdf_model/link.h>
@@ -35,13 +35,13 @@
 #include <rclcpp/wait_for_message.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 #include <std_msgs/msg/string.hpp>
-#include <tue/config/configuration.h>
-#include <tue/config/types.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/types.hpp>
 
 #include <chrono>
 #include <cmath>
 #include <cstddef>
-#include <ed/world_model/transform_crawler.h>
+#include <ed/world_model/transform_crawler.hpp>
 
 #include <map>
 #include <string>

@@ -1,27 +1,27 @@
-#include "ed/serialization/serialization.h"
-#include "ed/mask.h"
+#include "ed/serialization/serialization.hpp"
+#include "ed/mask.hpp"
 
-#include "ed/convex_hull_calc.h"
-#include "ed/update_request.h"
+#include "ed/convex_hull_calc.hpp"
+#include "ed/update_request.hpp"
 
 #include <algorithm>
 #include <cmath>
-#include <geolib/datatypes.h>
-#include <geolib/math_types.h>
-#include <geolib/Mesh.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/math_types.hpp>
+#include <geolib/Mesh.hpp>
 #include <iostream>
 #include <opencv2/core/types.hpp>
 #include <ostream>
-#include <tue/config/reader.h>
-#include <tue/config/types.h>
+#include <tue/config/reader.hpp>
+#include <tue/config/types.hpp>
 
-#include <geolib/Box.h>
-#include <geolib/Shape.h>
+#include <geolib/Box.hpp>
+#include <geolib/Shape.hpp>
 
-#include <tue/config/configuration.h>
-#include <tue/config/loaders/yaml.h>
-#include <tue/serialization/input_archive.h>
-#include <tue/serialization/output_archive.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/loaders/yaml.hpp>
+#include <tue/serialization/input_archive.hpp>
+#include <tue/serialization/output_archive.hpp>
 #include <vector>
 
 namespace ed

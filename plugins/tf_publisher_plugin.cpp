@@ -1,11 +1,11 @@
-#include "tf_publisher_plugin.h"
-#include "ed/plugin.h"
-#include "ed/types.h"
+#include "tf_publisher_plugin.hpp"
+#include "ed/plugin.hpp"
+#include "ed/types.hpp"
 
-#include <ed/entity.h>
-#include <ed/world_model.h>
+#include <ed/entity.hpp>
+#include <ed/world_model.hpp>
 
-#include <geolib/ros/tf2_conversions.h>
+#include <geolib/ros/tf2_conversions.hpp>
 
 #include <memory>
 #include <tf2/convert.hpp>
@@ -15,8 +15,8 @@
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp> // IWYU pragma: keep
 // tf2_ros::TransformBroadcaster must be complete for the unique_ptr member.
 #include <tf2_ros/transform_broadcaster.h> // IWYU pragma: keep
-#include <tue/config/configuration.h>
-#include <tue/config/types.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/types.hpp>
 
 #include <geometry_msgs/msg/transform_stamped.hpp>
 

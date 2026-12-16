@@ -12,31 +12,31 @@
 #include <rclcpp/node.hpp>
 #include <rclcpp/rate.hpp>
 
-#include "ed/property.h"
-#include "ed/server.h"
+#include "ed/property.hpp"
+#include "ed/server.hpp"
 
-#include <ed/world_model.h>
+#include <ed/world_model.hpp>
 
 // Query
-#include <ed/entity.h>
-#include <ed/helpers/msg_conversions.h>
-#include <ed/serialization/serialization.h>
+#include <ed/entity.hpp>
+#include <ed/helpers/msg_conversions.hpp>
+#include <ed/serialization/serialization.hpp>
 #include <ed_interfaces/srv/simple_query.hpp>
-#include <geolib/datatypes.h>
-#include <geolib/ros/msg_conversions.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/ros/msg_conversions.hpp>
 #include <rclcpp/utilities.hpp>
 #include <sstream>
 #include <string>
-#include <tue/config/configuration.h>
-#include <tue/config/yaml_emitter.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/yaml_emitter.hpp>
 
-#include "ed/io/json_writer.h"
+#include "ed/io/json_writer.hpp"
 #include <ed_interfaces/srv/query.hpp>
 
 // Update
-#include "ed/io/json_reader.h"
-#include "ed/types.h"
-#include "ed/update_request.h"
+#include "ed/io/json_reader.hpp"
+#include "ed/types.hpp"
+#include "ed/update_request.hpp"
 #include <ed_interfaces/srv/update_srv.hpp>
 
 // Reset
@@ -46,13 +46,13 @@
 #include <ed_interfaces/srv/configure.hpp>
 
 // Loop
-#include <ed/event_clock.h>
+#include <ed/event_clock.hpp>
 
 // Plugin loading
-#include <tue/config/loaders/yaml.h>
+#include <tue/config/loaders/yaml.hpp>
 
-#include "ed/error_context.h"
-#include "ed/variant.h"
+#include "ed/error_context.hpp"
+#include "ed/variant.hpp"
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>

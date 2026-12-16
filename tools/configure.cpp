@@ -11,9 +11,9 @@
 
 #include <rclcpp/utilities.hpp>
 #include <string>
-#include <tue/config/configuration.h>
-#include <tue/config/loaders/yaml.h>
-#include <tue/config/resolve_config.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/loaders/yaml.hpp>
+#include <tue/config/resolve_config.hpp>
 
 #include <filesystem>
 #include <vector>

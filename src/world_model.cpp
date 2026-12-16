@@ -1,28 +1,28 @@
-#include "ed/world_model.h"
+#include "ed/world_model.hpp"
 
-#include "ed/entity.h"
-#include "ed/measurement_convex_hull.h"
-#include "ed/property.h"
-#include "ed/relation.h"
-#include "ed/time.h"
-#include "ed/types.h"
-#include "ed/update_request.h"
+#include "ed/entity.hpp"
+#include "ed/measurement_convex_hull.hpp"
+#include "ed/property.hpp"
+#include "ed/relation.hpp"
+#include "ed/time.hpp"
+#include "ed/types.hpp"
+#include "ed/update_request.hpp"
 
 #include <algorithm>
 #include <boost/smart_ptr/make_shared_object.hpp>
 #include <cstddef>
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 #include <iostream>
 #include <map>
 #include <ostream>
 #include <queue>
 #include <set>
 #include <string>
-#include <tue/config/data_pointer.h>
+#include <tue/config/data_pointer.hpp>
 #include <vector>
 
-#include "ed/property_key_db.h"
-#include "ed/uuid.h"
+#include "ed/property_key_db.hpp"
+#include "ed/uuid.hpp"
 
 namespace ed
 {

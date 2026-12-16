@@ -1,21 +1,21 @@
-#include "ed/models/shape_loader.h"
-#include "shape_loader_private.h"
+#include "ed/models/shape_loader.hpp"
+#include "shape_loader_private.hpp"
 #include <cstdint>
 
-#include "xml_shape_parser.h"
+#include "xml_shape_parser.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
 
-#include <geolib/CompositeShape.h>
-#include <geolib/datatypes.h>
-#include <geolib/io/import.h>
-#include <geolib/math_types.h>
-#include <geolib/Mesh.h>
-#include <geolib/serialization.h>
-#include <geolib/Shape.h>
+#include <geolib/CompositeShape.hpp>
+#include <geolib/datatypes.hpp>
+#include <geolib/io/import.hpp>
+#include <geolib/math_types.hpp>
+#include <geolib/Mesh.hpp>
+#include <geolib/serialization.hpp>
+#include <geolib/Shape.hpp>
 
 // Heightmap generation
 #include "polypartition/polypartition.h"
@@ -34,8 +34,8 @@
 // string split
 #include <sstream>
 #include <string>
-#include <tue/config/reader.h>
-#include <tue/config/types.h>
+#include <tue/config/reader.hpp>
+#include <tue/config/types.hpp>
 #include <utility>
 #include <vector>
 

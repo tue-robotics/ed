@@ -1,9 +1,9 @@
-#include "ed/measurement.h"
-#include "ed/mask.h"
-#include "ed/rgbd_data.h"
+#include "ed/measurement.hpp"
+#include "ed/mask.hpp"
+#include "ed/rgbd_data.hpp"
 
-#include <geolib/datatypes.h>
-#include <rgbd/types.h>
+#include <geolib/datatypes.hpp>
+#include <rgbd/types.hpp>
 
 #include <utility>
 #include <vector>

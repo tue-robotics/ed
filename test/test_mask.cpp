@@ -1,6 +1,6 @@
-#include <ed/mask.h>
+#include <ed/mask.hpp>
 
-#include <profiling/Timer.h>
+#include <profiling/Timer.hpp>
 
 int main()
 {

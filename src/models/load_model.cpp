@@ -1,19 +1,19 @@
 #include <filesystem>
 
 // ED
-#include "ed/logging.h"
+#include "ed/logging.hpp"
 
 // TU/e Robotics
 #include <sstream>
 #include <string>
-#include <tue/config/loaders/sdf.h>
-#include <tue/config/loaders/xml.h>
-#include <tue/config/loaders/yaml.h>
-#include <tue/config/reader_writer.h>
+#include <tue/config/loaders/sdf.hpp>
+#include <tue/config/loaders/xml.hpp>
+#include <tue/config/loaders/yaml.hpp>
+#include <tue/config/reader_writer.hpp>
 
 // ED
-#include "ed/models/model_loader.h"
-#include "ed/update_request.h"
+#include "ed/models/model_loader.hpp"
+#include "ed/update_request.hpp"
 
 namespace ed::models
 {

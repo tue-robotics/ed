@@ -1,24 +1,24 @@
-#include "ed/entity.h"
+#include "ed/entity.hpp"
 
-#include "ed/measurement.h"
+#include "ed/measurement.hpp"
 
 #include <algorithm>
 #include <boost/circular_buffer/base.hpp>
 #include <cstdlib>
-#include <geolib/Mesh.h>
-#include <geolib/Shape.h> // IWYU pragma: keep -- geo::Shape must be complete for visual_->getMesh()
+#include <geolib/Mesh.hpp>
+#include <geolib/Shape.hpp> // IWYU pragma: keep -- geo::Shape must be complete for visual_->getMesh()
 
-#include <geolib/datatypes.h>
-#include <geolib/math_types.h>
+#include <geolib/datatypes.hpp>
+#include <geolib/math_types.hpp>
 #include <map>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "ed/convex_hull_calc.h"
-#include "ed/measurement_convex_hull.h"
-#include "ed/types.h"
-#include "ed/uuid.h"
+#include "ed/convex_hull_calc.hpp"
+#include "ed/measurement_convex_hull.hpp"
+#include "ed/types.hpp"
+#include "ed/uuid.hpp"
 
 // ----------------------------------------------------------------------------------------------------
 

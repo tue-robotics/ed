@@ -1,25 +1,25 @@
-#include "ed/models/model_loader.h"
+#include "ed/models/model_loader.hpp"
 
-#include "ed/types.h"
+#include "ed/types.hpp"
 
-#include "ed/entity.h"
-#include "ed/update_request.h"
+#include "ed/entity.hpp"
+#include "ed/update_request.hpp"
 
 #include <boost/smart_ptr/shared_ptr.hpp>
 #include <filesystem>
 
-#include "shape_loader_private.h"
+#include "shape_loader_private.hpp"
 
-#include <geolib/datatypes.h>
+#include <geolib/datatypes.hpp>
 #include <map>
 #include <ostream>
-#include <tue/config/configuration.h>
-#include <tue/config/data_pointer.h>
-#include <tue/config/reader.h>
-#include <tue/config/reader_writer.h>
-#include <tue/config/types.h>
+#include <tue/config/configuration.hpp>
+#include <tue/config/data_pointer.hpp>
+#include <tue/config/reader.hpp>
+#include <tue/config/reader_writer.hpp>
+#include <tue/config/types.hpp>
 
-#include <geolib/CompositeShape.h>
+#include <geolib/CompositeShape.hpp>
 
 #include <memory>
 #include <sdf/parser.hh>

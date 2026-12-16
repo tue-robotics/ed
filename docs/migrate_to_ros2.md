@@ -230,6 +230,31 @@ if(BUILD_TESTING)
 endif()
 ```
 
+### 2.6 Headers: `.h` → `.hpp`
+
+ROS 2 C++ headers end in `.hpp`. Rename the package's own headers with `git mv`, their include guards
+(`ED_FOO_H_` → `ED_FOO_HPP_`), and every reference to them: `#include` lines, CMake lists that name a header
+(`add_library(... src/foo.h)`, `qt5_wrap_cpp(...)`, `file(GLOB_RECURSE ... include/*.h)`) and `rosdoc.yaml`'s
+`file_patterns`.
+
+The migrated tue-robotics libraries did the same, so includes of them change too:
+
+| ROS 1 | ROS 2 |
+| --- | --- |
+| `#include <ed/entity.h>` | `#include <ed/entity.hpp>` |
+| `#include <geolib/Shape.h>` | `#include <geolib/Shape.hpp>` |
+| `#include <rgbd/image.h>` | `#include <rgbd/image.hpp>` |
+| `#include <tue/config/reader.h>` | `#include <tue/config/reader.hpp>` |
+| `#include <tue/serialization/archive.h>` | `#include <tue/serialization/archive.hpp>` |
+| `#include <tue/profiling/timer.h>`, `<profiling/Timer.h>` | `#include <tue/profiling/timer.hpp>`, `<profiling/Timer.hpp>` |
+
+Rewrite those includes in one go:
+
+```bash
+pattern='(#include [<"](ed|geolib|rgbd|profiling|tue/(config|serialization|profiling))/[^>"]+)\.h([>"])'
+grep -rlE "${pattern}" --include=*.cpp --include=*.h --include=*.hpp . | xargs -r sed -i -E "s@${pattern}@\1.hpp\4@"
+```
+
 ---
 
 ## 3. Remove `tue_filesystem` → `std::filesystem` (deprecated dependency)
@@ -334,14 +359,14 @@ For header-location differences across distros, guard with `__has_include`
 Note `ed_interfaces` already changed field types: `time` →
 `builtin_interfaces/Time`, `duration` → `builtin_interfaces/Duration`,
 `tue_serialization/Binary` → `tue_serialization_interfaces/Binary`. Any code
-in `include/ed/helpers/msg_conversions.h` that builds these fields must use the
+in `include/ed/helpers/msg_conversions.hpp` that builds these fields must use the
 new types.
 
 ---
 
 ## 6. Logging
 
-`ed` has its own logger (`include/ed/logging.h`, `src/logging.cpp`) — **keep
+`ed` has its own logger (`include/ed/logging.hpp`, `src/logging.cpp`) — **keep
 it**. The ROS-coupled pieces to change:
 
 - **Keep `src/rosconsole_bridge.cpp`** (`#include <rosconsole_bridge/bridge.h>`
@@ -407,7 +432,7 @@ Distinguish this from **nodelets**: if any tue package used `nodelet`
 
 ## 9. Boost → std (do alongside, low risk)
 
-ROS 2 / C++17 lets you drop Boost for the standard library. `include/ed/types.h`
+ROS 2 / C++17 lets you drop Boost for the standard library. `include/ed/types.hpp`
 already typedefs the smart pointers, so most call sites are insulated. Replace:
 `boost::shared_ptr`→`std::shared_ptr`, `boost::make_shared`→`std::make_shared`,
 `boost::mutex`/`scoped_lock`/`unique_lock`/`lock_guard`→`std::` equivalents,

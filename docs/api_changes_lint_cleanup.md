@@ -17,21 +17,21 @@ Run these from the root of your package. Everything they report needs an edit.
 
 ```bash
 # renamed member functions
-grep -rn --include=*.h --include=*.cpp -E \
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E \
   '\bhas_pose\s*\(|\bworld_model\s*\(|\bentity_(revisions|shape_revisions|visual_revisions|collision_revisions|volumes_revisions)\s*\(' .
 
 # enumerators that moved into a scope
-grep -rn --include=*.h --include=*.cpp -E \
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E \
   '\b(NoVolumes|ModelVolumes|RoomVolumes)\b|\bShowVolumes\b' .
-grep -rn --include=*.h --include=*.cpp -E \
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E \
   '\bed::io::(ARRAY|MAP|VALUE)\b|NodeType' .
 
 # types whose constructors became explicit
-grep -rn --include=*.h --include=*.cpp -E \
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E \
   '\b(ed::Entity|ed::WorldModel|ed::ErrorContext|ed::EventClock|ed::LoopUsageStatus)\b|\bio::(JSONReader|JSONWriter|Writer|DataWriter)\b' .
 
 # integer types in signatures you override or store
-grep -rn --include=*.h --include=*.cpp -E '\bunsigned long\b' .
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E '\bunsigned long\b' .
 
 # plugins that no longer exist
 grep -rn -E 'libed_gui_plugin|libed_builder_plugin|ed/gui\b|ed/builder\b' .
@@ -46,13 +46,13 @@ renames — same return type, same arguments, same semantics.
 
 | Was | Now | Declared in |
 | --- | --- | --- |
-| `Entity::has_pose()` | `Entity::hasPose()` | `ed/entity.h` |
-| `Server::world_model()` | `Server::worldModel()` | `ed/server.h` |
-| `WorldModel::entity_revisions()` | `WorldModel::entityRevisions()` | `ed/world_model.h` |
-| `WorldModel::entity_shape_revisions()` | `WorldModel::entityShapeRevisions()` | `ed/world_model.h` |
-| `WorldModel::entity_visual_revisions()` | `WorldModel::entityVisualRevisions()` | `ed/world_model.h` |
-| `WorldModel::entity_collision_revisions()` | `WorldModel::entityCollisionRevisions()` | `ed/world_model.h` |
-| `WorldModel::entity_volumes_revisions()` | `WorldModel::entityVolumesRevisions()` | `ed/world_model.h` |
+| `Entity::has_pose()` | `Entity::hasPose()` | `ed/entity.hpp` |
+| `Server::world_model()` | `Server::worldModel()` | `ed/server.hpp` |
+| `WorldModel::entity_revisions()` | `WorldModel::entityRevisions()` | `ed/world_model.hpp` |
+| `WorldModel::entity_shape_revisions()` | `WorldModel::entityShapeRevisions()` | `ed/world_model.hpp` |
+| `WorldModel::entity_visual_revisions()` | `WorldModel::entityVisualRevisions()` | `ed/world_model.hpp` |
+| `WorldModel::entity_collision_revisions()` | `WorldModel::entityCollisionRevisions()` | `ed/world_model.hpp` |
+| `WorldModel::entity_volumes_revisions()` | `WorldModel::entityVolumesRevisions()` | `ed/world_model.hpp` |
 
 `entityShapeRevisions()` was already `[[deprecated]]` before this change and
 still is — it forwards to `entityVisualRevisions()`. If you are touching these
@@ -61,7 +61,7 @@ call sites anyway, move off it now.
 A sed that covers all seven:
 
 ```bash
-grep -rlZ --include=*.h --include=*.cpp -E \
+grep -rlZ --include=*.h --include=*.hpp --include=*.cpp -E \
   'has_pose\(|world_model\(|entity_(revisions|shape_revisions|visual_revisions|collision_revisions|volumes_revisions)\(' . \
 | xargs -0 sed -i \
   -e 's/\bhas_pose(/hasPose(/g' \
@@ -82,7 +82,7 @@ grep -rlZ --include=*.h --include=*.cpp -E \
 
 ## 2. Enums are now scoped
 
-### `ed::ShowVolumes` — `ed/rendering.h`
+### `ed::ShowVolumes` — `ed/rendering.hpp`
 
 ```cpp
 // was
@@ -113,7 +113,7 @@ show_volumes = static_cast<ed::ShowVolumes>((static_cast<int>(show_volumes) + 1)
 parameter. That is not source-breaking — top-level `const` on a by-value
 parameter was never part of the signature.
 
-### `ed::io::NodeType` — `ed/io/data.h`
+### `ed::io::NodeType` — `ed/io/data.hpp`
 
 ```cpp
 // was
@@ -127,7 +127,7 @@ Qualify the enumerators: `ed::io::ARRAY` → `ed::io::NodeType::ARRAY`, and the
 same for `MAP` and `VALUE`. This only matters if you construct `ed::io::Node`
 or inspect `Node::type` directly.
 
-### `ed::models::LoadType` — `ed/models/model_loader.h`
+### `ed::models::LoadType` — `ed/models/model_loader.hpp`
 
 Already a scoped enum; it only gained a `std::uint8_t` base type. **No source
 change needed** — but note the size changed from 4 to 1 byte, so anything that
@@ -141,16 +141,16 @@ Implicit conversion into these types no longer compiles. Spell the type out.
 
 | Type | Header |
 | --- | --- |
-| `ed::Entity` | `ed/entity.h` |
-| `ed::WorldModel` | `ed/world_model.h` |
-| `ed::WorldModel::EntityIterator` | `ed/world_model.h` |
-| `ed::ErrorContext` | `ed/error_context.h` |
-| `ed::EventClock` | `ed/event_clock.h` |
-| `ed::LoopUsageStatus` | `ed/loop_usage_status.h` |
-| `ed::io::JSONReader` | `ed/io/json_reader.h` |
-| `ed::io::JSONWriter` | `ed/io/json_writer.h` |
-| `ed::io::Writer` | `ed/io/writer.h` |
-| `ed::io::DataWriter` | `ed/io/data_writer.h` |
+| `ed::Entity` | `ed/entity.hpp` |
+| `ed::WorldModel` | `ed/world_model.hpp` |
+| `ed::WorldModel::EntityIterator` | `ed/world_model.hpp` |
+| `ed::ErrorContext` | `ed/error_context.hpp` |
+| `ed::EventClock` | `ed/event_clock.hpp` |
+| `ed::LoopUsageStatus` | `ed/loop_usage_status.hpp` |
+| `ed::io::JSONReader` | `ed/io/json_reader.hpp` |
+| `ed::io::JSONWriter` | `ed/io/json_writer.hpp` |
+| `ed::io::Writer` | `ed/io/writer.hpp` |
+| `ed::io::DataWriter` | `ed/io/data_writer.hpp` |
 
 ```cpp
 // was
@@ -169,8 +169,8 @@ the reason:
 | --- | --- |
 | `ed::UUID` | A transparent string wrapper; `ed::UUID id = "foo";` is the intended spelling |
 | `ed::Time` | A transparent seconds wrapper; `ed::Time t = 1.5;` is intended |
-| `ed::Variant` (`ed/variant.h`) | A variant is built from its alternatives |
-| `ed::io::Variant` (`ed/io/variant.h`) | Same |
+| `ed::Variant` (`ed/variant.hpp`) | A variant is built from its alternatives |
+| `ed::io::Variant` (`ed/io/variant.hpp`) | Same |
 
 ---
 
@@ -178,14 +178,14 @@ the reason:
 
 `google-runtime-int` wants fixed-width types in interfaces. Every `unsigned
 long` in a public signature became `std::uint64_t`, and the POSIX `uint` in
-`ed/models/shape_loader.h` became `std::uint32_t`.
+`ed/models/shape_loader.hpp` became `std::uint32_t`.
 
 | Header | Affected |
 | --- | --- |
-| `ed/entity.h` | `shapeRevision()`, `visualRevision()`, `collisionRevision()`, `volumesRevision()`, `Property::revision()`, `setRevision()` |
-| `ed/world_model.h` | `revision()` and all five `entity*Revisions()` accessors |
-| `ed/property.h` | `PropertyKeyDBEntry::revision` |
-| `ed/models/shape_loader.h` | `getMiddlePoint()`, `createSphere()` |
+| `ed/entity.hpp` | `shapeRevision()`, `visualRevision()`, `collisionRevision()`, `volumesRevision()`, `Property::revision()`, `setRevision()` |
+| `ed/world_model.hpp` | `revision()` and all five `entity*Revisions()` accessors |
+| `ed/property.hpp` | `PropertyKeyDBEntry::revision` |
+| `ed/models/shape_loader.hpp` | `getMiddlePoint()`, `createSphere()` |
 
 **On Linux `std::uint64_t` *is* `unsigned long`**, so ordinary calls,
 assignments and references keep compiling untouched. Two things do need
@@ -205,9 +205,9 @@ Add `#include <cstdint>` where you now name these types.
 
 | Was | Now | Where |
 | --- | --- | --- |
-| `Probe::srvCallback(std::shared_ptr<...Request> ros_req, ...)` | `Probe::srvCallback(const std::shared_ptr<...Request>& ros_req, ...)` | `ed/io/transport/probe.h` |
-| `getMiddlePoint(geo::Mesh&, uint, uint, std::map<unsigned long, uint>, double)` | `getMiddlePoint(geo::Mesh&, std::uint32_t, std::uint32_t, std::map<std::uint64_t, std::uint32_t>, double)` | `ed/models/shape_loader.h` |
-| `createSphere(geo::Shape&, double, uint)` | `createSphere(geo::Shape&, double, std::uint32_t)` | `ed/models/shape_loader.h` |
+| `Probe::srvCallback(std::shared_ptr<...Request> ros_req, ...)` | `Probe::srvCallback(const std::shared_ptr<...Request>& ros_req, ...)` | `ed/io/transport/probe.hpp` |
+| `getMiddlePoint(geo::Mesh&, uint, uint, std::map<unsigned long, uint>, double)` | `getMiddlePoint(geo::Mesh&, std::uint32_t, std::uint32_t, std::map<std::uint64_t, std::uint32_t>, double)` | `ed/models/shape_loader.hpp` |
+| `createSphere(geo::Shape&, double, uint)` | `createSphere(geo::Shape&, double, std::uint32_t)` | `ed/models/shape_loader.hpp` |
 
 If you subclass `ed::io::Probe`, your `srvCallback` override must take the
 request by const reference or it will silently stop overriding. Add `override`
@@ -276,7 +276,7 @@ colcon build --packages-up-to <your_package>
 colcon test --packages-select <your_package> && colcon test-result --verbose
 
 # nothing left from the old API:
-grep -rn --include=*.h --include=*.cpp -E \
+grep -rn --include=*.h --include=*.hpp --include=*.cpp -E \
   '\bhas_pose\s*\(|\bworld_model\s*\(|\bentity_[a-z_]*revisions\s*\(|\b(NoVolumes|ModelVolumes|RoomVolumes)\b' .
 ```
 

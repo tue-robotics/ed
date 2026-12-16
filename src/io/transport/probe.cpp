@@ -1,5 +1,5 @@
-#include "ed/io/transport/probe.h"
-#include "ed/types.h"
+#include "ed/io/transport/probe.hpp"
+#include "ed/types.hpp"
 #include "tue_serialization_interfaces/srv/binary_service.hpp"
 
 #include <iostream>
@@ -7,13 +7,13 @@
 #include <ostream>
 #include <rclcpp/callback_group.hpp>
 #include <sstream>
-#include <tue/serialization/conversions.h>
+#include <tue/serialization/conversions.hpp>
 #include <utility>
 #include <vector>
 
 #include <functional>
-#include <tue/serialization/input_archive.h>
-#include <tue/serialization/output_archive.h>
+#include <tue/serialization/input_archive.hpp>
+#include <tue/serialization/output_archive.hpp>
 
 namespace ed
 {
